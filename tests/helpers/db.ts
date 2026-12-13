@@ -8,8 +8,8 @@ type Bind = (string | number | null)[];
 const flat = (params: unknown[]): Bind =>
   (params.length === 1 && Array.isArray(params[0]) ? params[0] : params) as Bind;
 
-export function createTestDb(): SQLiteDatabase {
-  const db = new DatabaseSync(':memory:');
+export function createTestDb(path = ':memory:'): SQLiteDatabase & { close(): void } {
+  const db = new DatabaseSync(path);
   const plain = <T>(row: unknown) => (row == null ? null : ({ ...(row as object) } as T));
   const api = {
     async execAsync(sql: string) { db.exec(sql); },
@@ -28,5 +28,5 @@ export function createTestDb(): SQLiteDatabase {
       try { await task(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
     },
   };
-  return api as unknown as SQLiteDatabase;
+  return Object.assign(api, { close: () => db.close() }) as unknown as SQLiteDatabase & { close(): void };
 }

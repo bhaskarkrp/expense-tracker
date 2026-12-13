@@ -90,10 +90,10 @@ function parseAmount(text: string): number | null {
 }
 
 export function cleanMerchant(raw: string): string {
-  let m = raw.trim();
+  let m = raw.trim().replace(/\s*\(.*$/, ''); // trailing "(UPI Ref ..."
   // VPA -> readable handle ("swiggy.stores@axb" -> "swiggy.stores")
   if (/^[\w.-]+@[\w.-]+$/.test(m)) m = m.split('@')[0];
-  m = m.replace(/\s*\(.*$/, '')                // trailing "(UPI Ref ..."
+  m = m
     .replace(/\b(on|via|using|ref|upi)\b.*$/i, '')
     .replace(/[.,;:!\s-]+$/, '')
     .replace(/^(Mr|Mrs|Ms)\.?\s+/i, '')

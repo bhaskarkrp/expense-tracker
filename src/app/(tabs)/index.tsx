@@ -132,14 +132,16 @@ export default function MonthScreen() {
                 <Text style={styles.amount}>{formatPaise(e.my_share_paise)}</Text>
               </View>
               <View style={[styles.row, { justifyContent: 'space-between' }]}>
-                <View style={styles.row}>
-                  <Text style={styles.muted} numberOfLines={1}>{expenseSubtitle(e) ? `${expenseSubtitle(e)} · ` : ''}{shortDate(e.occurred_at)}</Text>
-                  <StatusBadge status={e.status} />
-                </View>
-                {e.split_count > 0 && (
-                  <Text style={styles.muted}>of {formatPaise(e.total_paise)} · split {e.split_count + (e.my_share_paise > 0 ? 1 : 0)} ways</Text>
-                )}
+                <Text style={[styles.muted, { flex: 1 }]} numberOfLines={1}>
+                  {expenseSubtitle(e) ? `${expenseSubtitle(e)} · ` : ''}{shortDate(e.occurred_at)}
+                </Text>
+                <StatusBadge status={e.status} />
               </View>
+              {e.split_count > 0 && (
+                <Text style={styles.muted} numberOfLines={1}>
+                  Your share of {formatPaise(e.total_paise)} · split {e.split_count + (e.my_share_paise > 0 ? 1 : 0)} ways
+                </Text>
+              )}
             </Pressable>
           ))}
         </Card>

@@ -6,7 +6,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white">
   <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-66%20passing-15803D">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-67%20passing-15803D">
   <img alt="Privacy" src="https://img.shields.io/badge/network-none-DC2626">
 </p>
 
@@ -49,18 +49,30 @@ payment and with whom, and logs **your share** by **category**, month by month.
 
 ## Screenshots
 
-> Screenshots go into a public repository, so take them with **demo data**, not your real expenses.
-> On a spare phone or a fresh install: add a few people, then use **Setup → Send a test bank SMS** to fill the Inbox.
+<sub>Demo data only (made-up people and payments), captured from an Android emulator.</sub>
 
-| Monthly | Inbox | Split | Check SMS |
+| Monthly | Expenses | Inbox | Bulk split |
 |:---:|:---:|:---:|:---:|
-| `docs/screenshots/monthly.png` | `docs/screenshots/inbox.png` | `docs/screenshots/split.png` | `docs/screenshots/scan.png` |
+| <img src="docs/screenshots/monthly.png" width="200" alt="Monthly spend by category"> | <img src="docs/screenshots/monthly-list.png" width="200" alt="Expense list with status"> | <img src="docs/screenshots/inbox.png" width="200" alt="Inbox of captured bank SMS"> | <img src="docs/screenshots/bulk-split.png" width="200" alt="Split several payments at once"> |
+| Your share by category | Note as the name, merchant underneath; ✅ ⏳ ⚠️ status | Payments captured from bank SMS | Select several → category + group |
+
+| Split | Who owes you | Check SMS |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/split.png" width="200" alt="Split an expense with a group"> | <img src="docs/screenshots/owed.png" width="200" alt="Who owes you"> | <img src="docs/screenshots/scan.png" width="200" alt="Check SMS for missed payments"> |
+| Equal, exact or percent; groups | Per person, settle up | What happened to every bank message |
+
+<details>
+<summary>Regenerating the screenshots</summary>
 
 ```bash
-scripts/screenshot.sh monthly   # phone connected with USB debugging; saves docs/screenshots/monthly.png
+# demo database built with the app's own schema and queries (made-up data)
+node --experimental-strip-types --experimental-sqlite --no-warnings \
+  --import ./tests/helpers/resolve-ts.mjs scripts/make-demo-db.ts demo.db
+# copy it into the app on an emulator (adb root), send test SMS with `adb emu sms send`,
+# then for each screen:
+scripts/screenshot.sh monthly
 ```
-
-After adding the files, replace the paths in the table above with images, e.g. `<img src="docs/screenshots/monthly.png" width="200">`.
+</details>
 
 ## Architecture
 
@@ -242,6 +254,7 @@ src/components/             UI kit, category picker, bulk log sheet
 modules/expense-capture/    native Android module (Kotlin)
 tests/                      unit + end-to-end tests (Node's built-in SQLite)
 docs/                       banner, screenshots
+scripts/make-demo-db.ts     demo database (made-up data) for screenshots
 scripts/screenshot.sh       capture a phone screenshot into docs/screenshots
 ```
 
@@ -251,7 +264,7 @@ Requirements: Node 22+, JDK 17, Android SDK (`~/Android/Sdk`).
 
 ```bash
 npm install
-npm test                       # 66 tests
+npm test                       # 67 tests
 npm run typecheck
 ```
 
