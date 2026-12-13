@@ -1,0 +1,2 @@
+expo.modules.expensecapture
+drawable ic_stat_payment

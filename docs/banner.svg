@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-label="Expense Tracker: private, on-device expense splitting from bank SMS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#2F6FED"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="260" rx="20" fill="url(#bg)"/>
+  <!-- phone -->
+  <g transform="translate(720 30)">
+    <rect width="150" height="200" rx="22" fill="#fff" opacity="0.96"/>
+    <rect x="14" y="22" width="122" height="44" rx="10" fill="#E8EFFD"/>
+    <text x="24" y="41" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#6B7280">My spend</text>
+    <text x="24" y="59" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#14171F">₹18,420</text>
+    <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#14171F">
+      <text x="18" y="90">🍔 Food</text><rect x="70" y="83" width="62" height="6" rx="3" fill="#2F6FED"/>
+      <text x="18" y="110">🚕 Transport</text><rect x="70" y="103" width="38" height="6" rx="3" fill="#2F6FED"/>
+      <text x="18" y="130">🛒 Groceries</text><rect x="70" y="123" width="28" height="6" rx="3" fill="#2F6FED"/>
+    </g>
+    <rect x="14" y="146" width="122" height="38" rx="10" fill="#DCFCE7"/>
+    <text x="24" y="169" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#15803D">Rahul owes you ₹280</text>
+  </g>
+  <!-- SMS bubble -->
+  <g transform="translate(520 70)">
+    <rect width="170" height="64" rx="14" fill="#fff" opacity="0.18"/>
+    <text x="14" y="26" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#fff">Rs.840 debited…</text>
+    <text x="14" y="46" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#fff" opacity="0.85">To SWIGGY</text>
+    <path d="M178 32 h26" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M198 24 l9 8 -9 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="48" y="98" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="44" font-weight="800" fill="#fff">Expense Tracker</text>
+  <text x="48" y="138" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#DBE6FF">Bank SMS → split → monthly categories.</text>
+  <text x="48" y="164" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#DBE6FF">Everything stays on your phone.</text>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600">
+    <rect x="48" y="192" width="132" height="30" rx="15" fill="#fff" opacity="0.15"/><text x="66" y="212" fill="#fff">🔒 No internet</text>
+    <rect x="192" y="192" width="118" height="30" rx="15" fill="#fff" opacity="0.15"/><text x="210" y="212" fill="#fff">📵 No server</text>
+    <rect x="322" y="192" width="150" height="30" rx="15" fill="#fff" opacity="0.15"/><text x="340" y="212" fill="#fff">🇮🇳 Indian banks</text>
+  </g>
+</svg>

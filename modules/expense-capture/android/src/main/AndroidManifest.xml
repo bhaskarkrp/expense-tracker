@@ -1,0 +1,30 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Read bank SMS as they arrive, and catch up on missed ones from the inbox. -->
+  <uses-permission android:name="android.permission.RECEIVE_SMS" />
+  <uses-permission android:name="android.permission.READ_SMS" />
+  <!-- Show the "log or split?" prompt. -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- Let the user exempt the app from battery optimisation (iQOO / Vivo kill background apps). -->
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+  <application>
+    <receiver
+      android:name="expo.modules.expensecapture.SmsReceiver"
+      android:exported="true"
+      android:permission="android.permission.BROADCAST_SMS">
+      <intent-filter android:priority="999">
+        <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+      </intent-filter>
+    </receiver>
+
+    <service
+      android:name="expo.modules.expensecapture.PaymentNotificationListener"
+      android:exported="true"
+      android:label="Expense Tracker payment capture"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>

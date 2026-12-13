@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/home/bhaskar/Videos/portfolio_updated/xyz/Expense Tracker/modules/expense-capture/android"
+    name=":expense-capture"
+    type="LIBRARY"
+    maven="expo.modules.expensecapture:expense-capture:1.0.0"
+    agpVersion="9.2.1"
+    buildFolder="build"
+    bootClassPath="/home/bhaskar/Android/Sdk/platforms/android-37.0/android.jar:/home/bhaskar/Android/Sdk/build-tools/36.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-37.0"
+    neverShrinking="true"
+    highlightGradualR8Api="false">
+  <lintOptions
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>
